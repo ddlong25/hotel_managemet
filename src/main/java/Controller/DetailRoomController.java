@@ -96,14 +96,18 @@ public class DetailRoomController {
                         if (result == JOptionPane.YES_OPTION) {
                             int idRoom = getSelectedIdRoom();
                             if (dataServiceInvoice.checkExitsInVoice(service.getServiceID(), idRoom) > 0) {
-                                dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, service.getPrice());
-                                updateQuantityService(service.getNameService(), 1);
-                                checkQuantityInService(service);
+                                if (checkQuantityInService(service)) {
+                                    dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, service.getPrice());
+                                    updateQuantityService(service.getNameService(), 1);
+  
+                                }
                             } else {
-                                ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, 1, service.getPrice());
-                                dataServiceInvoice.insertServiceInvoice(serviceInvoice);
-                                updateQuantityService(service.getNameService(), 1);
-                                checkQuantityInService(service);
+                                if (checkQuantityInService(service)) {
+                                    ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, 1, service.getPrice());
+                                    dataServiceInvoice.insertServiceInvoice(serviceInvoice);
+                                    updateQuantityService(service.getNameService(), 1);
+                                }
+
                             }
                             table.setData(dataServiceInvoice.getServiceRoomByRoom(idRoom));
                             setPriceService();
@@ -263,13 +267,19 @@ public class DetailRoomController {
                         int result = JOptionPane.showConfirmDialog(item, title, "Xác nhận", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
                         if (result == JOptionPane.YES_OPTION) {
                             int idRoom = getSelectedIdRoom();
-                            if (dataServiceInvoice.checkExitsInVoice(service.getServiceID(), idRoom) > 0) {
-                                dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, service.getPrice());
-                                updateQuantityService(service.getNameService(), 1);
+                             if (dataServiceInvoice.checkExitsInVoice(service.getServiceID(), idRoom) > 0) {
+                                if (checkQuantityInService(service)) {
+                                    dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, service.getPrice());
+                                    updateQuantityService(service.getNameService(), 1);
+  
+                                }
                             } else {
-                                ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, 1, service.getPrice());
-                                dataServiceInvoice.insertServiceInvoice(serviceInvoice);
-                                updateQuantityService(service.getNameService(), 1);
+                                if (checkQuantityInService(service)) {
+                                    ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, 1, service.getPrice());
+                                    dataServiceInvoice.insertServiceInvoice(serviceInvoice);
+                                    updateQuantityService(service.getNameService(), 1);
+                                }
+
                             }
                             table.setData(dataServiceInvoice.getServiceRoomByRoom(idRoom));
 
@@ -289,10 +299,12 @@ public class DetailRoomController {
         data.updateQuantity(text, quantity);
     }
 
-    public void checkQuantityInService(Service service) {
+    public boolean checkQuantityInService(Service service) {
         if (data.getQuantityInService(service.getServiceID()) <= 0) {
             JOptionPane.showMessageDialog(detailRoom, "Món ăn đã hết vui vòng liên hệ bộ phận nhà bếp để cập nhật", "Cảnh báo", JOptionPane.WARNING_MESSAGE);
+            return false;
         }
+        return true;
     }
 
 }
