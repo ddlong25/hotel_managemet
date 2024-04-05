@@ -452,7 +452,6 @@ public class MainController {
                         if (employeeDAO.insertEmployee(employee)) {
                             JOptionPane.showMessageDialog(addEmployee, "Thêm thành công nhân viên" + employee.getName(), "Thông báo", JOptionPane.INFORMATION_MESSAGE);
                             employyeContronler.refreshTable();
-                            closeFrame();
                         } else {
                             JOptionPane.showMessageDialog(addEmployee, "Đã tồn tại nhân viên với mã " + employee.getEmployeeID(), "Thông báo", JOptionPane.WARNING_MESSAGE);
                         }
@@ -673,10 +672,6 @@ public class MainController {
         }
     }
 
-    public void closeFrame() {
-        JFrame frame = (JFrame) view.getRootPane().getParent();
-        frame.dispose();
-    }
 
     public void showAddFacilitiesToRoom(AddFacilititesToRoom add) {
         JFrame jFrame = new JFrame();

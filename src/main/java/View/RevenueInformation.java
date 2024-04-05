@@ -155,55 +155,60 @@ public class RevenueInformation {
     private CategoryDataset createRoomRevenueMonthDataset() {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         String monthValue = JOptionPane.showInputDialog("Nhập năm bạn muốn thống kê");
-        int year = Integer.parseInt(monthValue);
-        HashMap<String, Integer> mapMonth = new HashMap<>();
-        mapMonth.put("January", 1);
-        mapMonth.put("February", 2);
-        mapMonth.put("March", 3);
-        mapMonth.put("April", 4);
-        mapMonth.put("May", 5);
-        mapMonth.put("June", 6);
-        mapMonth.put("July", 7);
-        mapMonth.put("August", 8);
-        mapMonth.put("September", 9);
-        mapMonth.put("October", 10);
-        mapMonth.put("November", 11);
-        mapMonth.put("December", 12);
-        double revenueJanuary = bookingData.revenueHotelInMonth(mapMonth.get("January"), year);
-        double revenueFebruary = bookingData.revenueHotelInMonth(mapMonth.get("February"), year);
-        double revenueMarch = bookingData.revenueHotelInMonth(mapMonth.get("March"), year);
-        double revenueApril = bookingData.revenueHotelInMonth(mapMonth.get("April"), year);
-        double revenueMay = bookingData.revenueHotelInMonth(mapMonth.get("May"), year);
-        double revenueJune = bookingData.revenueHotelInMonth(mapMonth.get("June"), year);
-        double revenueJuly = bookingData.revenueHotelInMonth(mapMonth.get("July"), year);
-        double revenueAugust = bookingData.revenueHotelInMonth(mapMonth.get("August"), year);
-        double revenueSeptember = bookingData.revenueHotelInMonth(mapMonth.get("September"), year);
-        double revenueOctober = bookingData.revenueHotelInMonth(mapMonth.get("October"), year);
-        double revenueNovember = bookingData.revenueHotelInMonth(mapMonth.get("November"), year);
-        double revenueDecember = bookingData.revenueHotelInMonth(mapMonth.get("December"), year);
-        dataset.addValue(revenueJanuary, "Doanh thu", "1");
 
-        dataset.addValue(revenueFebruary, "Doanh thu", "2");
+        if (monthValue == null) {
+            System.out.println("Nhap vao di da");
+        } else {
+            int year = Integer.parseInt(monthValue);
+            HashMap<String, Integer> mapMonth = new HashMap<>();
+            mapMonth.put("January", 1);
+            mapMonth.put("February", 2);
+            mapMonth.put("March", 3);
+            mapMonth.put("April", 4);
+            mapMonth.put("May", 5);
+            mapMonth.put("June", 6);
+            mapMonth.put("July", 7);
+            mapMonth.put("August", 8);
+            mapMonth.put("September", 9);
+            mapMonth.put("October", 10);
+            mapMonth.put("November", 11);
+            mapMonth.put("December", 12);
+            double revenueJanuary = bookingData.revenueHotelInMonth(mapMonth.get("January"), year);
+            double revenueFebruary = bookingData.revenueHotelInMonth(mapMonth.get("February"), year);
+            double revenueMarch = bookingData.revenueHotelInMonth(mapMonth.get("March"), year);
+            double revenueApril = bookingData.revenueHotelInMonth(mapMonth.get("April"), year);
+            double revenueMay = bookingData.revenueHotelInMonth(mapMonth.get("May"), year);
+            double revenueJune = bookingData.revenueHotelInMonth(mapMonth.get("June"), year);
+            double revenueJuly = bookingData.revenueHotelInMonth(mapMonth.get("July"), year);
+            double revenueAugust = bookingData.revenueHotelInMonth(mapMonth.get("August"), year);
+            double revenueSeptember = bookingData.revenueHotelInMonth(mapMonth.get("September"), year);
+            double revenueOctober = bookingData.revenueHotelInMonth(mapMonth.get("October"), year);
+            double revenueNovember = bookingData.revenueHotelInMonth(mapMonth.get("November"), year);
+            double revenueDecember = bookingData.revenueHotelInMonth(mapMonth.get("December"), year);
+            dataset.addValue(revenueJanuary, "Doanh thu", "1");
 
-        dataset.addValue(revenueMarch, "Doanh thu", "3");
+            dataset.addValue(revenueFebruary, "Doanh thu", "2");
 
-        dataset.addValue(revenueApril, "Doanh thu", "4");
+            dataset.addValue(revenueMarch, "Doanh thu", "3");
 
-        dataset.addValue(revenueMay, "Doanh thu", "5");
+            dataset.addValue(revenueApril, "Doanh thu", "4");
 
-        dataset.addValue(revenueJune, "Doanh thu", "6");
+            dataset.addValue(revenueMay, "Doanh thu", "5");
 
-        dataset.addValue(revenueJuly, "Doanh thu", "7");
+            dataset.addValue(revenueJune, "Doanh thu", "6");
 
-        dataset.addValue(revenueAugust, "Doanh thu", "8");
+            dataset.addValue(revenueJuly, "Doanh thu", "7");
 
-        dataset.addValue(revenueSeptember, "Doanh thu", "9");
+            dataset.addValue(revenueAugust, "Doanh thu", "8");
 
-        dataset.addValue(revenueOctober, "Doanh thu", "10");
+            dataset.addValue(revenueSeptember, "Doanh thu", "9");
 
-        dataset.addValue(revenueNovember, "Doanh thu", "11");
+            dataset.addValue(revenueOctober, "Doanh thu", "10");
 
-        dataset.addValue(revenueDecember, "Doanh thu", "12");
+            dataset.addValue(revenueNovember, "Doanh thu", "11");
+
+            dataset.addValue(revenueDecember, "Doanh thu", "12");
+        }
 
         return dataset;
     }

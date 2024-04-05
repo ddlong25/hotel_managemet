@@ -101,7 +101,7 @@ public class EmployeeDAO {
 
     public boolean insertEmployee(Employee employee) {
         Connection con = javaConnection.getConnection();
-        String query = "INSERT INTO employee (EmployeeID, name, age, gender, numberPhone, position, salary) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String query = "INSERT INTO employee (EmployeeID, name, age, gender, numberPhone, position, salary,Timekeeping) VALUES (?, ?, ?, ?, ?, ?, ?,0)";
         try {
             PreparedStatement preparedStatement = con.prepareStatement(query);
             preparedStatement.setString(1, employee.getEmployeeID());
