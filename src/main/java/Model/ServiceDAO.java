@@ -4,7 +4,6 @@
  */
 package Model;
 
-import com.mysql.cj.protocol.Resultset;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -94,50 +93,50 @@ public class ServiceDAO {
         }
         return list;
     }
-    public void updateQuantity(String text,int quantity){
+
+    public void updateQuantity(String text, int quantity) {
         String query = "Update Service set quantity = quantity - ?  where NameService = ? ";
         Connection con = javaConnection.getConnection();
-        try{
+        try {
             PreparedStatement statement = con.prepareStatement(query);
             statement.setInt(1, quantity);
             statement.setString(2, text);
             statement.executeUpdate();
-        }
-        catch (SQLException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             javaConnection.closeConnection(con);
         }
     }
-    public void updatePlusQuantity(String text,int quantity){
+
+    public void updatePlusQuantity(String text, int quantity) {
         String query = "Update Service set quantity = quantity + ?  where ServiceId = ? ";
         Connection con = javaConnection.getConnection();
-        try{
+        try {
             PreparedStatement statement = con.prepareStatement(query);
             statement.setInt(1, quantity);
             statement.setString(2, text);
             statement.executeUpdate();
-        }
-        catch (SQLException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             javaConnection.closeConnection(con);
         }
     }
-    public int getQuantityInService(String service){
+
+    public int getQuantityInService(String service) {
         String query = "Select quantity from service where ServiceId = ?";
         Connection con = javaConnection.getConnection();
         int quantity = 0;
-        try{
+        try {
             PreparedStatement statement = con.prepareStatement(query);
             statement.setString(1, service);
             ResultSet res = statement.executeQuery();
-            while(res.next()){
+            while (res.next()) {
                 quantity = res.getInt("quantity");
                 return quantity;
             }
-        }
-        catch (SQLException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             javaConnection.closeConnection(con);
@@ -145,4 +144,99 @@ public class ServiceDAO {
         return 0;
     }
 
+    public boolean insertService(Service service) {
+        String query = "INSERT INTO service (ServiceId, NameService, Description, Price, Quantity) "
+                + "VALUES(?, ?, ?, ?, ?)";
+        Connection con = javaConnection.getConnection();
+        try {
+            PreparedStatement statement = con.prepareStatement(query);
+            statement.setString(1, service.getServiceID());
+            statement.setString(2, service.getNameService());
+            statement.setString(3, service.getDescription());
+            statement.setInt(4, service.getPrice());
+            statement.setInt(5, service.getQuantity());
+            statement.executeUpdate();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+        return false;
+    }
+
+    public void deleteService(Service service) {
+        String query = "DELETE FROM `service` WHERE ServiceId = ?";
+        Connection con = javaConnection.getConnection();
+        try {
+            PreparedStatement statement = con.prepareStatement(query);
+            statement.setString(1, service.getServiceID());
+            statement.executeUpdate();
+        } catch (SQLException ex) {
+            Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+    }
+
+    public boolean deleteService(String id) {
+        String query = "DELETE FROM `service` WHERE ServiceId = ?";
+        Connection con = javaConnection.getConnection();
+        try {
+            PreparedStatement statement = con.prepareStatement(query);
+            statement.setString(1, id);
+            statement.executeUpdate();
+        } catch (SQLException ex) {
+            Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+        return true;
+    }
+
+    public boolean updateService(Service service) {
+        String query = "Update Service set NameService = ?, Price = ?, quantity = ?, Description = ? where ServiceId = ? ";
+        Connection con = javaConnection.getConnection();
+        try {
+            PreparedStatement statement = con.prepareStatement(query);
+            statement.setString(1, service.getNameService());
+            statement.setInt(2, service.getPrice());
+            statement.setInt(3, service.getQuantity());
+            statement.setString(4, service.getDescription());
+            statement.setString(5, service.getServiceID());
+            statement.executeUpdate();
+        } catch (SQLException ex) {
+            Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+        return true;
+    }
+
+    public Service findServiceByID(String id) {
+        String query = "SELECT * FROM `service` WHERE ServiceId = ?";
+        Service service = null;
+        Connection con = javaConnection.getConnection();
+        try {
+            Statement statement = con.createStatement();
+            ResultSet res = statement.executeQuery(query);
+            while (res.next()) {
+                String serviceID = res.getString("ServiceID");
+                String nameService = res.getString("NameService");
+                String description = res.getString("Description");
+                int price = res.getInt("Price");
+                int quantity = res.getInt("Quantity");
+                return new Service(serviceID, nameService, description, price, quantity);
+            }
+
+        } catch (SQLException ex) {
+            Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
+            return null;
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+        return null;
+    }
 }

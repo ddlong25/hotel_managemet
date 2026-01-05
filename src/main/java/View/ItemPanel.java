@@ -39,7 +39,7 @@ public class ItemPanel extends JPanel {
 
         labelNameRoom.setText("Phòng " + data.getNameRoom());
         labelStatus.setText(data.getStatus());
-        jLabel1.setText("(" + data.getDescriptionRoom() + ")");
+        jLabel1.setText("(" + data.getDescriptionRoom()+ ")");
     }
 
     public void jMenuAddClick(ActionListener listener) {

@@ -5,6 +5,7 @@
 package View;
 
 import Model.Facilities;
+import java.awt.event.ActionListener;
 import java.util.Date;
 
 /**
@@ -19,6 +20,7 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
     public InformationFacilitiesView() {
         initComponents();
     }
+    private String currentStatus = "Chưa sử dụng";
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -33,11 +35,7 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jTextFieldStatus = new javax.swing.JTextField();
-        jTextFieldRoom = new javax.swing.JTextField();
         jTextFieldID = new javax.swing.JTextField();
         jTextFieldName = new javax.swing.JTextField();
         jTextFieldPrice = new javax.swing.JTextField();
@@ -56,19 +54,16 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
 
         jLabel4.setText("Ngày mua");
 
-        jLabel5.setText("Trạng thái");
-
         jLabel6.setText("Giá tiền");
 
-        jLabel7.setText("Phòng");
-
-        jTextFieldRoom.setEnabled(false);
-
         jTextFieldID.setEnabled(false);
+
+        jTextFieldName.setEditable(false);
 
         jLabel8.setText("Số lượng");
 
         jDateChooser1.setDateFormatString("yyyy/MM/dd");
+        jDateChooser1.setEnabled(false);
 
         jButton1.setText("Cập nhật thông tin");
 
@@ -76,7 +71,7 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addGap(39, 39, 39)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
@@ -93,16 +88,10 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
                             .addComponent(jTextFieldName)
                             .addComponent(jTextFieldPrice)
                             .addComponent(jTextFieldQuantity, javax.swing.GroupLayout.DEFAULT_SIZE, 110, Short.MAX_VALUE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 119, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel7))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 139, Short.MAX_VALUE)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jTextFieldRoom)
-                    .addComponent(jTextFieldStatus)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.DEFAULT_SIZE, 110, Short.MAX_VALUE))
+                .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(28, 28, 28))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -112,7 +101,7 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
                         .addGap(196, 196, 196))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jButton1)
-                        .addGap(208, 208, 208))))
+                        .addGap(193, 193, 193))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -124,53 +113,76 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
-                            .addComponent(jLabel4)
                             .addComponent(jTextFieldID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(62, 62, 62)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3)
-                            .addComponent(jLabel5)
-                            .addComponent(jTextFieldStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(60, 60, 60)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel6)
-                            .addComponent(jLabel7)
-                            .addComponent(jTextFieldRoom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jTextFieldPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 41, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel8)
                             .addComponent(jTextFieldQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(29, 29, 29)
+                        .addGap(17, 17, 17)
                         .addComponent(jButton1)
-                        .addGap(14, 14, 14))
+                        .addGap(26, 26, 26))
                     .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel4)
                         .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        )
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     public Facilities getAllText(){
-        int id =Integer.valueOf(jTextFieldID.getText());
+        int id = 0;
+        // Nếu ô ID không trống thì mới lấy giá trị (tránh lỗi khi thêm mới)
+        if (!jTextFieldID.getText().isEmpty()) {
+             id = Integer.valueOf(jTextFieldID.getText());
+        }
         String name = jTextFieldName.getText();
         double price = Double.valueOf(jTextFieldPrice.getText());
         int quantity = Integer.valueOf(jTextFieldQuantity.getText());
-        int room = Integer.valueOf(jTextFieldRoom.getText());
-        String status = jTextFieldStatus.getText();
         Date date_buy = jDateChooser1.getDate();
-        Facilities facilities = new Facilities(id, name, price, quantity, date_buy, status);
+        Facilities facilities = new Facilities(id, name, price, quantity, date_buy, currentStatus);
         return facilities;
     }
-    public void setAllText(Facilities facilities, String room){
+    public void setAllText(Facilities facilities){
         jTextFieldID.setText(String.valueOf(facilities.getId()));
         jTextFieldName.setText(facilities.getName());
         jTextFieldPrice.setText(String.valueOf(facilities.getPrice()));
         jTextFieldQuantity.setText(String.valueOf(facilities.getQuantity()));
-        jTextFieldStatus.setText(facilities.getStatus());
+        this.currentStatus = facilities.getStatus();
         jDateChooser1.setDate(facilities.getDate_buy());
-        jTextFieldRoom.setText(room);
     }
+    public void setClickButtonUpdate(ActionListener listener){
+         jButton1.addActionListener(listener);
+    }
+    
+    // Đổi tên nút (VD: "Thêm" hoặc "Cập nhật")
+    public void setButtonLabel(String text) {
+        jButton1.setText(text);
+    }
+    
+    // Cho phép sửa tên thiết bị hay không
+    public void setEnableName(boolean check) {
+        jTextFieldName.setEditable(check);
+    }
+    
+    // Xóa trắng các ô nhập liệu để thêm mới
+    public void clearText() {
+        jTextFieldID.setText("");
+        jTextFieldName.setText("");
+        jTextFieldPrice.setText("");
+        jTextFieldQuantity.setText("");
+        this.currentStatus = "Chưa sử dụng";
+        jDateChooser1.setDate(new Date());
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private com.toedter.calendar.JDateChooser jDateChooser1;
@@ -178,15 +190,11 @@ public class InformationFacilitiesView extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JTextField jTextFieldID;
     private javax.swing.JTextField jTextFieldName;
     private javax.swing.JTextField jTextFieldPrice;
     private javax.swing.JTextField jTextFieldQuantity;
-    private javax.swing.JTextField jTextFieldRoom;
-    private javax.swing.JTextField jTextFieldStatus;
     // End of variables declaration//GEN-END:variables
 }

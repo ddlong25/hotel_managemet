@@ -5,8 +5,6 @@
 package Model;
 
 import java.sql.Connection;
-import java.sql.Driver;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -44,7 +42,7 @@ public class RoomDao {
                 int price = res.getInt("PricePerNight");
                 String des = res.getString("Description");
                 String location = res.getString("location");
-                Room room = new Room(idRoom, nameRoom, des, status, quantity, area, price,location);
+                Room room = new Room(idRoom, nameRoom, des, status, quantity, area, price, location);
                 list.add(room);
             }
         } catch (SQLException ex) {
@@ -75,7 +73,7 @@ public class RoomDao {
             preparedStatement.setInt(5, area);
             preparedStatement.setInt(6, quantity);
             preparedStatement.setString(7, status);
-            preparedStatement.setString(8,location);
+            preparedStatement.setString(8, location);
             preparedStatement.executeUpdate();
             return true;
         } catch (SQLException ex) {
@@ -127,7 +125,7 @@ public class RoomDao {
             preparedStatement.setInt(4, area);
             preparedStatement.setInt(5, quantity);
             preparedStatement.setString(6, status);
-              preparedStatement.setString(7, location);
+            preparedStatement.setString(7, location);
             preparedStatement.setInt(8, roomId);
             preparedStatement.executeUpdate();
             preparedStatement.close();
@@ -261,71 +259,71 @@ public class RoomDao {
             PreparedStatement preparedStatement = con.prepareStatement(query);
             preparedStatement.setInt(1, roomID);
             ResultSet res = preparedStatement.executeQuery();
-            if(res.next()){
+            if (res.next()) {
                 count = res.getInt("total");
             }
         } catch (SQLException ex) {
             Logger.getLogger(Room.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        finally{
+        } finally {
             javaConnection.closeConnection(con);
         }
         return count;
     }
-    public void setStatus(int roomId,String status){
+
+    public void setStatus(int roomId, String status) {
         String query = "Update room set status = ? where RoomId = ?";
         Connection con = javaConnection.getConnection();
-        try{
+        try {
             PreparedStatement preparedStatement = con.prepareStatement(query);
-            preparedStatement.setString(1,status);
+            preparedStatement.setString(1, status);
             preparedStatement.setInt(2, roomId);
             preparedStatement.executeUpdate();
-        }catch (SQLException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(Room.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        finally{
+        } finally {
             javaConnection.closeConnection(con);
         }
     }
-    public int getQuantityRoom(int roomId){
+
+    public int getQuantityRoom(int roomId) {
         Connection con = javaConnection.getConnection();
-         String query = "Select Quantity as total from room where RoomId = ? ";
+        String query = "Select Quantity as total from room where RoomId = ? ";
         int count = 0;
         try {
             PreparedStatement preparedStatement = con.prepareStatement(query);
             preparedStatement.setInt(1, roomId);
             ResultSet res = preparedStatement.executeQuery();
-            if(res.next()){
+            if (res.next()) {
                 count = res.getInt("total");
             }
         } catch (SQLException ex) {
             Logger.getLogger(Room.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        finally{
+        } finally {
             javaConnection.closeConnection(con);
         }
         return count;
     }
-    public List<Integer> getAllRoom(){
-         Connection con = javaConnection.getConnection();
-         String query = "Select RoomId as r from room";
-         List<Integer> list = new ArrayList<>();
-         try{
-             PreparedStatement statement = con.prepareStatement(query);
-             ResultSet res = statement.executeQuery();
-             while(res.next()){
-                 list.add(res.getInt("r"));
-             }
-         }catch (SQLException ex) {
+
+    public List<Integer> getAllRoom() {
+        Connection con = javaConnection.getConnection();
+        String query = "Select RoomId as r from room";
+        List<Integer> list = new ArrayList<>();
+        try {
+            PreparedStatement statement = con.prepareStatement(query);
+            ResultSet res = statement.executeQuery();
+            while (res.next()) {
+                list.add(res.getInt("r"));
+            }
+        } catch (SQLException ex) {
             Logger.getLogger(Room.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        finally{
+        } finally {
             javaConnection.closeConnection(con);
         }
-         return list;
+        return list;
     }
-      public double getPrice(int roomId){
-          double price = 0;
+
+    public double getPrice(int roomId) {
+        double price = 0;
         String query = "Select PricePerNight as total from room where  RoomId = ? ";
         Connection connection = javaConnection.getConnection();
         try {
@@ -342,8 +340,9 @@ public class RoomDao {
         }
         return price;
     }
-       public String getStatus(int roomId){
-          String status = "";
+
+    public String getStatus(int roomId) {
+        String status = "";
         String query = "Select status as total from room where  RoomId = ? ";
         Connection connection = javaConnection.getConnection();
         try {
@@ -360,7 +359,8 @@ public class RoomDao {
         }
         return status;
     }
-       public List<String> getListRoomToFacilities(){
+
+    public List<String> getListRoomToFacilities() {
         Connection con = javaConnection.getConnection();
         List<String> list = new ArrayList<>();
         String query = "Select RoomId from room  ";
@@ -369,7 +369,7 @@ public class RoomDao {
             ResultSet res = preparedStatement.executeQuery();
             while (res.next()) {
                 list.add(String.valueOf(res.getInt("RoomId")));
-      
+
             }
         } catch (SQLException ex) {
             Logger.getLogger(EmployeeDAO.class.getName()).log(Level.SEVERE, null, ex);
@@ -377,5 +377,85 @@ public class RoomDao {
             javaConnection.closeConnection(con);
         }
         return list;
-       }
+    }
+
+    public List<Room> getInformationRoomByName(String name) {
+        List<Room> list = new ArrayList<>();
+        try (Connection connection = javaConnection.getConnection()) {
+            String sql = "SELECT * FROM room as r join roomtype as rt on r.RoomTypeId = rt.RoomTypeId WHERE r.RoomName LIKE  ? ";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                preparedStatement.setString(1, "%" + name + "%");
+
+                try (ResultSet res = preparedStatement.executeQuery()) {
+                    while (res.next()) {
+                        int idRoom = res.getInt("RoomId");
+                        String nameRoom = res.getString("RoomName");
+                        int roomType = res.getInt("RoomTypeId");
+                        String status = res.getString("status");
+                        int quantity = res.getInt("Quantity");
+                        int area = res.getInt("Area");
+                        int price = res.getInt("PricePerNight");
+                        String des = res.getString("Description");
+                        String location = res.getString("location");
+                        Room room = new Room(idRoom, nameRoom, des, status, quantity, area, price, location);
+                        list.add(room);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    public boolean forceDeleteRoom(int roomId) {
+        Connection con = javaConnection.getConnection();
+        try {
+            con.setAutoCommit(false); // Bắt đầu transaction
+
+            // 1. Xóa liên kết thiết bị trong phòng
+            try (PreparedStatement ps = con.prepareStatement("DELETE FROM room_facilities WHERE RoomId = ?")) {
+                ps.setInt(1, roomId);
+                ps.executeUpdate();
+            }
+
+            // 2. Xóa hóa đơn dịch vụ chi tiết
+            try (PreparedStatement ps = con.prepareStatement("DELETE FROM serviceinvoice WHERE RoomID = ?")) {
+                ps.setInt(1, roomId);
+                ps.executeUpdate();
+            }
+
+            // 3. Xóa hóa đơn khách sạn (liên kết qua booking)
+            try (PreparedStatement ps = con.prepareStatement("DELETE FROM invoicehotel WHERE BookingId IN (SELECT bookingId FROM booking WHERE roomId = ?)")) {
+                ps.setInt(1, roomId);
+                ps.executeUpdate();
+            }
+
+            // 4. Xóa lịch sử đặt phòng (booking)
+            try (PreparedStatement ps = con.prepareStatement("DELETE FROM booking WHERE roomId = ?")) {
+                ps.setInt(1, roomId);
+                ps.executeUpdate();
+            }
+
+            // 5. Cuối cùng xóa phòng
+            try (PreparedStatement ps = con.prepareStatement("DELETE FROM room WHERE RoomId = ?")) {
+                ps.setInt(1, roomId);
+                ps.executeUpdate();
+            }
+
+            con.commit(); // Xác nhận thay đổi
+            return true;
+        } catch (SQLException ex) {
+            try {
+                con.rollback(); // Hoàn tác nếu có lỗi
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            Logger.getLogger(RoomDao.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+    }
 }

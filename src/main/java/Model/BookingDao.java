@@ -5,7 +5,6 @@
 package Model;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -14,7 +13,6 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Date;
 
 public class BookingDao {
 
@@ -252,5 +250,44 @@ public class BookingDao {
         }
         return false;
     }
-  
+
+    public List<Booking> getBookingsByRoomId(int roomId) {
+        List<Booking> bookings = new ArrayList<>();
+        Connection connection = javaConnection.getConnection();
+        String sql = "SELECT * FROM booking WHERE RoomId = ?";
+        try {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, roomId);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                Booking booking = new Booking();
+                booking.setBookingId(resultSet.getString("bookingId"));
+                booking.setCustomerId(resultSet.getString("customerId"));
+                booking.setRoomId(resultSet.getInt("roomId"));
+                Timestamp checkInTimestamp = resultSet.getTimestamp("checkInDate");
+                if (checkInTimestamp != null) {
+                    booking.setCheckInDate(checkInTimestamp.toLocalDateTime());
+                }
+                bookings.add(booking);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            javaConnection.closeConnection(connection);
+        }
+        return bookings;
+    }
+
+    public void deleteBookingByCustomer(int customerId) {
+        Connection connection = javaConnection.getConnection();
+        String sql = "DELETE FROM booking WHERE customerId = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, customerId);
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            javaConnection.closeConnection(connection);
+        }
+    }
 }

@@ -148,16 +148,17 @@ public class ServiceInVoiceDAO {
         return count;
     }
 
-    public boolean updateQuantityServiceInvoice(String serviceId, int roomId, int price) {
+    public boolean updateQuantityServiceInvoice(String serviceId, int roomId, int quantity, double price) {
         Connection con = javaConnection.getConnection();
-        String query = "UPDATE ServiceInvoice SET Quantity = Quantity + 1, TotalPrice = TotalPrice + ? WHERE ServiceID = ? AND RoomID = ? AND status = ?";
+        String query = "UPDATE ServiceInvoice SET Quantity = Quantity + ?, TotalPrice = TotalPrice + ? WHERE ServiceID = ? AND RoomID = ? AND status = ?";
 
         try {
             PreparedStatement preparedStatement = con.prepareStatement(query);
-            preparedStatement.setInt(1, price);
-            preparedStatement.setString(2, serviceId);
-            preparedStatement.setInt(3, roomId);
-            preparedStatement.setString(4,"Chưa thanh toán");
+            preparedStatement.setInt(1, quantity);
+            preparedStatement.setDouble(2, price);
+            preparedStatement.setString(3, serviceId);
+            preparedStatement.setInt(4, roomId);
+            preparedStatement.setString(5,"Chưa thanh toán");
 
             int rowsUpdated = preparedStatement.executeUpdate();
             if (rowsUpdated > 0) {
@@ -236,5 +237,23 @@ public class ServiceInVoiceDAO {
 
         return false;
     }
-   
+
+    public List<ServiceInvoice> getAllServicesByRoomId(int roomId) {
+        List<ServiceInvoice> list = new ArrayList<>();
+        String query = "Select * from serviceinvoice where RoomID = ?";
+        Connection con = javaConnection.getConnection();
+        try {
+            PreparedStatement preparedStatement = con.prepareStatement(query);
+            preparedStatement.setInt(1, roomId);
+            ResultSet res = preparedStatement.executeQuery();
+            while (res.next()) {
+                list.add(new ServiceInvoice(res.getInt("ServiceInvoiceId"), res.getString("ServiceID"), roomId, res.getInt("Quantity"), res.getDouble("TotalPrice")));
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(ServiceDAO.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+        return list;
+    }
 }

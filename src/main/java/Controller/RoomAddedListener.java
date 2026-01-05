@@ -15,4 +15,5 @@ public interface RoomAddedListener extends EventListener {
     void roomAdded();
     void roomAddedTwoFloor();
     void roomRemove();
+    void roomUpdated();
 }

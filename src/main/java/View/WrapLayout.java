@@ -10,30 +10,21 @@ import javax.swing.SwingUtilities;
 
 public class WrapLayout extends FlowLayout {
 
-     private final int fixedWidth;
-    private final int fixedHeight;
-
     public WrapLayout() {
         super();
-        this.fixedWidth = 500;  // Set your preferred fixed width
-        this.fixedHeight = 200;  // Set your preferred fixed height
     }
 
     public WrapLayout(int align) {
         super(align);
-        this.fixedWidth = 500;  // Set your preferred fixed width
-        this.fixedHeight = 200;  // Set your preferred fixed height
     }
 
     public WrapLayout(int align, int hgap, int vgap) {
         super(align, hgap, vgap);
-        this.fixedWidth = 500;  // Set your preferred fixed width
-        this.fixedHeight = 200;  // Set your preferred fixed height
     }
 
     @Override
     public Dimension preferredLayoutSize(Container target) {
-        return new Dimension(fixedWidth, fixedHeight);
+        return layoutSize(target, true);
     }
 
     @Override

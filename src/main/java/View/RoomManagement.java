@@ -6,10 +6,12 @@ package View;
 
 import Model.Room;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.ListSelectionModel;
+import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionListener;
 
 /**
@@ -23,7 +25,19 @@ public class RoomManagement extends javax.swing.JPanel {
      */
     public RoomManagement() {
         initComponents();
-        
+      
+    }
+    public void setOnlyNumber(KeyAdapter keyAdapter){
+        jTextIdRoom.addKeyListener(keyAdapter);
+    }
+    public void setOnlyNumberArea(KeyAdapter keyAdapter){
+        jTextArea.addKeyListener(keyAdapter);
+    }
+    public void setOnlyNumberQuantity(KeyAdapter keyAdapter){
+        jTextQuantity.addKeyListener(keyAdapter);
+    }
+    public void setOnlyNumberPrice(KeyAdapter keyAdapter){
+        jTextPrice.addKeyListener(keyAdapter);
     }
     public void setClickButtonAddRoom(ActionListener listener){
         jButtonAddRoom.addActionListener(listener);
@@ -49,7 +63,13 @@ public class RoomManagement extends javax.swing.JPanel {
     public Room getAllText(){
         List<Room> list = new ArrayList<>();
         int roomTypeId;
-        int idRoom = Integer.valueOf(jTextIdRoom.getText());
+        
+        int idRoom = -1;
+        try {
+             idRoom = Integer.valueOf(jTextIdRoom.getText()); 
+        } catch (NumberFormatException e) {
+            idRoom = -1;
+        }
         String nameRoom = jTextNameRoom.getText();
         String roomType = String.valueOf(jComboBoxRoomType.getSelectedItem());
         if(roomType.equals("Thường")){
@@ -62,11 +82,29 @@ public class RoomManagement extends javax.swing.JPanel {
             roomTypeId = 3;
         }
         String status = String.valueOf(jComboBoxStatus.getSelectedItem());
-        int area = Integer.valueOf(jTextArea.getText());
-        int quantity = Integer.valueOf(jTextQuantity.getText());
-        int price = Integer.valueOf(jTextPrice.getText());
+         int area = -1;
+        if(jTextArea.getText().isEmpty()){
+            area = -1;
+        }
+        else{
+           area = Integer.valueOf(jTextArea.getText());  
+        }
+         int quantity = -1;
+          if(jTextQuantity.getText().isEmpty()){
+            quantity = -1;
+        }
+        else{
+           quantity = Integer.valueOf(jTextQuantity.getText());
+        }
+          int price = -1;
+          if(jTextPrice.getText().isEmpty()){
+            price = -1;
+        }
+        else{
+           price = Integer.valueOf(jTextPrice.getText());
+        }
          String location = String.valueOf(jComboBoxLocation.getSelectedItem());
-        Room room = new Room(idRoom, nameRoom, roomTypeId, status, quantity, area, price,location);
+        Room room = new Room(idRoom, nameRoom, roomTypeId, status, quantity, area,price,location);
         return room;
     }
     public void setComboBox1(DefaultComboBoxModel<String> model) {
@@ -84,7 +122,12 @@ public class RoomManagement extends javax.swing.JPanel {
     public void setTableModel(TableModelRoom table) {
         jTable1.setModel(table);
     }
-
+     public String textSearch(){
+        return jTextFieldSearch.getText();
+    }
+     public void getClickInTextFieldChange(DocumentListener listener) {
+        jTextFieldSearch.getDocument().addDocumentListener(listener);
+    }
     public void fillText() {
         int row = jTable1.getSelectedRow();
         if (row >= 0) {
@@ -106,7 +149,6 @@ public class RoomManagement extends javax.swing.JPanel {
 
         }
     }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -137,6 +179,7 @@ public class RoomManagement extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jTextFieldSearch = new javax.swing.JTextField();
         jButtonAddRoom = new javax.swing.JButton();
         jButtonUpdateRoom = new javax.swing.JButton();
         jButtonDeleteRoom = new javax.swing.JButton();
@@ -147,11 +190,13 @@ public class RoomManagement extends javax.swing.JPanel {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Quản lý phòng");
 
-        jLabel2.setText("Phòng");
+        jLabel2.setText("Mã Phòng");
 
         jLabel3.setText("Tên phòng");
 
         jLabel4.setText("Loại phòng");
+
+        jTextIdRoom.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
 
         jLabel5.setText("Trạng thái");
 
@@ -253,16 +298,22 @@ public class RoomManagement extends javax.swing.JPanel {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 511, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                        .addGap(0, 2, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 511, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextFieldSearch))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 367, Short.MAX_VALUE)
+                .addComponent(jTextFieldSearch, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -346,6 +397,7 @@ public class RoomManagement extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextArea;
+    private javax.swing.JTextField jTextFieldSearch;
     private javax.swing.JTextField jTextIdRoom;
     private javax.swing.JTextField jTextNameRoom;
     private javax.swing.JTextField jTextPrice;

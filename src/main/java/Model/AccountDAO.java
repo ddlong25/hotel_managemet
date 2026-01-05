@@ -4,7 +4,6 @@
  */
 package Model;
 
-import com.mysql.cj.protocol.Resultset;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -85,6 +84,40 @@ public class AccountDAO {
             javaConnection.closeConnection(con);
         }
         return null;
+    }
+    
+    public boolean insertAccount(String username, String password, String employeeId) {
+        String query = "INSERT INTO account (username, password, EmployeeID) VALUES (?, ?, ?)";
+        Connection con = javaConnection.getConnection();
+        try {
+            PreparedStatement statement = con.prepareStatement(query);
+            statement.setString(1, username);
+            statement.setString(2, password);
+            statement.setString(3, employeeId);
+            statement.executeUpdate();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(AccountDAO.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
+        } finally {
+            javaConnection.closeConnection(con);
+        }
+    }
+
+    public boolean deleteAccount(String empId) {
+        String query = "DELETE FROM account WHERE EmployeeID = ?";
+        Connection con = javaConnection.getConnection();
+        try {
+            PreparedStatement statement = con.prepareStatement(query);
+            statement.setString(1, empId);
+            statement.executeUpdate();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(AccountDAO.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
+        } finally {
+            javaConnection.closeConnection(con);
+        }
     }
     
 }

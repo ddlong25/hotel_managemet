@@ -45,19 +45,6 @@ public class AccountController {
                 }
             }
         });
-        view.clickButtonTimeKepper(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-              String input = JOptionPane.showInputDialog(view,"Nhập mã nhân viên của bạn","Thông báo",JOptionPane.INFORMATION_MESSAGE);
-              if(data.updateTimeKeeping(input)){
-                    JOptionPane.showMessageDialog(view, "Chấm công thành công","Thông báo",JOptionPane.INFORMATION_MESSAGE);
-              }
-              else{
-                   JOptionPane.showMessageDialog(view, "Không tồn tại trong cơ sở dữ liệu","Thông báo",JOptionPane.WARNING_MESSAGE);
-              }
-             
-            }
-        });
     }
 
     private void showDashboard(String username, String us) {

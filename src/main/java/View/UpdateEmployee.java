@@ -6,6 +6,7 @@ package View;
 
 import Model.Employee;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
 /**
  *
  * @author quoct
@@ -28,15 +29,36 @@ public class UpdateEmployee extends javax.swing.JPanel {
         jTextFieldAge.setText(String.valueOf(e.getAge()));
     }
      public Employee getTextUpdate(){
-        String empId = jTextFieldID.getText();
+        Employee employee;
         String name = jTextFieldName.getText();
-        String gender = (String) jComboBoxGender.getSelectedItem();
-        String numberPhone = jTextFieldNumberPhone.getText();
+        String id = jTextFieldID.getText();
         String pos = jTextFieldPosition.getText();
-        double salary = Double.valueOf(jTextFieldSalary.getText());
-        int age = Integer.valueOf(jTextFieldAge.getText());
-        Employee employee = new Employee(empId, name, age, gender, numberPhone, pos, salary);
+
+        String phone = jTextFieldNumberPhone.getText();
+        String gender = (String) jComboBoxGender.getSelectedItem();
+        int age = -1;
+        if (jTextFieldAge.getText().isEmpty()) {
+            age = -1;
+        } else {
+            age = Integer.valueOf(jTextFieldAge.getText());
+        }
+        double salary = -1;
+        if (jTextFieldSalary.getText().isEmpty()) {
+            salary = -1;
+        } else {
+            salary = Double.valueOf(jTextFieldSalary.getText());
+        }
+        employee = new Employee(id, name, age, gender, phone, pos, salary);
         return employee;
+    }
+          public void setOnlyNumberSalary(KeyAdapter keyAdapter){
+        jTextFieldSalary.addKeyListener(keyAdapter);
+    }
+        public void setOnlyNumberPhone(KeyAdapter keyAdapter){
+        jTextFieldNumberPhone.addKeyListener(keyAdapter);
+    }
+    public void setOnlyNumberAge(KeyAdapter keyAdapter){
+        jTextFieldAge.addKeyListener(keyAdapter);
     }
     public void clickUpdate(ActionListener listener){
         jButtonUpdate.addActionListener(listener);

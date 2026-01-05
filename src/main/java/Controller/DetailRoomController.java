@@ -18,30 +18,23 @@ import View.RoomBooking;
 import View.ServiceItem;
 import View.TableModelInvoiceService;
 import View.TableRoomBooking;
-import java.awt.ItemSelectable;
 import java.awt.event.ActionEvent;
-import java.beans.PropertyChangeListener;
 import java.util.List;
-import javax.swing.Action;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.text.DecimalFormat;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.concurrent.TimeUnit;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-import javax.swing.event.TableModelEvent;
-import javax.swing.event.TableModelListener;
 
 /**
  *
@@ -58,6 +51,8 @@ public class DetailRoomController {
     private BookingDao bookingData;
     private CustomerDao customerData;
     private DefaultComboBoxModel typeService;
+    private double totalRoomPrice = 0;
+    private double totalServicePrice = 0;
 
     public DetailRoomController(DetailRoom detailRoom) {
         this.detailRoom = detailRoom;
@@ -90,29 +85,30 @@ public class DetailRoomController {
                 @Override
                 public void mousePressed(MouseEvent me) {
                     if (SwingUtilities.isLeftMouseButton(me)) {
-                        String title = "Bạn có muốn thêm món ăn: " + service.getNameService();
-                        int index = 1;
-                        int result = JOptionPane.showConfirmDialog(item, title, "Xác nhận", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
-                        if (result == JOptionPane.YES_OPTION) {
-                            int idRoom = getSelectedIdRoom();
-                            if (dataServiceInvoice.checkExitsInVoice(service.getServiceID(), idRoom) > 0) {
-                                if (checkQuantityInService(service)) {
-                                    dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, service.getPrice());
-                                    updateQuantityService(service.getNameService(), 1);
-  
+                        String input = JOptionPane.showInputDialog(item, "Nhập số lượng " + service.getNameService() + " muốn thêm:", "Thêm dịch vụ", JOptionPane.QUESTION_MESSAGE);
+                        if (input != null && !input.isEmpty()) {
+                            try {
+                                int quantity = Integer.parseInt(input);
+                                if (quantity <= 0) {
+                                    JOptionPane.showMessageDialog(item, "Số lượng phải lớn hơn 0", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                                    return;
                                 }
-                            } else {
-                                if (checkQuantityInService(service)) {
-                                    ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, 1, service.getPrice());
-                                    dataServiceInvoice.insertServiceInvoice(serviceInvoice);
-                                    updateQuantityService(service.getNameService(), 1);
+                                if (checkQuantityInService(service, quantity)) {
+                                    int idRoom = getSelectedIdRoom();
+                                    double totalPrice = quantity * service.getPrice();
+                                    if (dataServiceInvoice.checkExitsInVoice(service.getServiceID(), idRoom) > 0) {
+                                        dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, quantity, totalPrice);
+                                    } else {
+                                        ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, quantity, totalPrice);
+                                        dataServiceInvoice.insertServiceInvoice(serviceInvoice);
+                                    }
+                                    updateQuantityService(service.getNameService(), quantity);
+                                    table.setData(dataServiceInvoice.getServiceRoomByRoom(idRoom));
+                                    setPriceService();
                                 }
-
+                            } catch (NumberFormatException ex) {
+                                JOptionPane.showMessageDialog(item, "Vui lòng nhập số nguyên hợp lệ!", "Lỗi", JOptionPane.ERROR_MESSAGE);
                             }
-                            table.setData(dataServiceInvoice.getServiceRoomByRoom(idRoom));
-                            setPriceService();
-                        } else if (result == JOptionPane.NO_OPTION) {
-
                         }
                     }
                 }
@@ -127,8 +123,14 @@ public class DetailRoomController {
             @Override
             public void actionPerformed(ActionEvent e) {
                 ServiceInvoice service = detailRoom.fillTextClickTable();
-                dataServiceInvoice.delteSerivceInvoice(service);
+                if (service == null) {
+                    JOptionPane.showMessageDialog(detailRoom, "Vui lòng chọn dịch vụ cần xóa!", "Thông báo", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
                 int idRoom = getSelectedIdRoom();
+                // Tạo đối tượng mới với idRoom chính xác để xóa (do ServiceInvoice thiếu setter setIdRoom)
+                ServiceInvoice serviceToDelete = new ServiceInvoice(service.getServiceID(), idRoom, service.getQuantity(), service.getTotalPrice());
+                dataServiceInvoice.delteSerivceInvoice(serviceToDelete);
                 table.setData(dataServiceInvoice.getServiceRoomByRoom(idRoom));
                 data.updatePlusQuantity(service.getServiceID(), service.getQuantity());
                 setPriceService();
@@ -168,24 +170,28 @@ public class DetailRoomController {
         long differenceInDays = duration.toDays();
         Double price = (Double) tableRoom.getValueAt(0, 5);
         int rental = (Integer) tableRoom.getValueAt(0, 8);
+        DecimalFormat df = new DecimalFormat("#");
         if (differenceInDays == 0) {
             detailRoom.setPriceRoom("Thuê theo giờ");
-            detailRoom.setAllTextInCustomer(nameCustomer, dateCheckOut, dateCheckIn, String.valueOf(price));
+            totalRoomPrice = 0; // Cần logic tính giá theo giờ cụ thể ở đây nếu muốn tính tổng
+            detailRoom.setAllTextInCustomer(nameCustomer, dateCheckOut, dateCheckIn, df.format(price));
         } else {
-            detailRoom.setPriceRoom(String.valueOf((differenceInDays * price) - rental));
+            totalRoomPrice = (differenceInDays * price) - rental;
+            detailRoom.setPriceRoom(df.format(totalRoomPrice));
         }
-        detailRoom.setAllTextInCustomer(nameCustomer, dateCheckOut, dateCheckIn, String.valueOf(price));
+        detailRoom.setAllTextInCustomer(nameCustomer, dateCheckOut, dateCheckIn, df.format(price));
     }
 
     public void setPriceService() {
         int row = table.getRowCount();
-        double totalServicePrice = 0;
+        totalServicePrice = 0;
         while (row > 0) {
             totalServicePrice += (double) table.getValueAt(row - 1, 4);
             row--;
         }
-
-        detailRoom.setPriceService(String.valueOf(totalServicePrice));
+        
+        DecimalFormat df = new DecimalFormat("#");
+        detailRoom.setPriceService(df.format(totalServicePrice));
     }
 
     public void setTypeDescription() {
@@ -263,29 +269,30 @@ public class DetailRoomController {
                 @Override
                 public void mousePressed(MouseEvent me) {
                     if (SwingUtilities.isLeftMouseButton(me)) {
-                        String title = "Bạn có muốn thêm món ăn: " + service.getNameService();
-                        int result = JOptionPane.showConfirmDialog(item, title, "Xác nhận", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
-                        if (result == JOptionPane.YES_OPTION) {
-                            int idRoom = getSelectedIdRoom();
-                             if (dataServiceInvoice.checkExitsInVoice(service.getServiceID(), idRoom) > 0) {
-                                if (checkQuantityInService(service)) {
-                                    dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, service.getPrice());
-                                    updateQuantityService(service.getNameService(), 1);
-  
+                        String input = JOptionPane.showInputDialog(item, "Nhập số lượng " + service.getNameService() + " muốn thêm:", "Thêm dịch vụ", JOptionPane.QUESTION_MESSAGE);
+                        if (input != null && !input.isEmpty()) {
+                            try {
+                                int quantity = Integer.parseInt(input);
+                                if (quantity <= 0) {
+                                    JOptionPane.showMessageDialog(item, "Số lượng phải lớn hơn 0", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                                    return;
                                 }
-                            } else {
-                                if (checkQuantityInService(service)) {
-                                    ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, 1, service.getPrice());
-                                    dataServiceInvoice.insertServiceInvoice(serviceInvoice);
-                                    updateQuantityService(service.getNameService(), 1);
+                                if (checkQuantityInService(service, quantity)) {
+                                    int idRoom = getSelectedIdRoom();
+                                    double totalPrice = quantity * service.getPrice();
+                                    if (dataServiceInvoice.checkExitsInVoice(service.getServiceID(), idRoom) > 0) {
+                                        dataServiceInvoice.updateQuantityServiceInvoice(service.getServiceID(), idRoom, quantity, totalPrice);
+                                    } else {
+                                        ServiceInvoice serviceInvoice = new ServiceInvoice(service.getServiceID(), idRoom, quantity, totalPrice);
+                                        dataServiceInvoice.insertServiceInvoice(serviceInvoice);
+                                    }
+                                    updateQuantityService(service.getNameService(), quantity);
+                                    table.setData(dataServiceInvoice.getServiceRoomByRoom(idRoom));
+                                    setPriceService();
                                 }
-
+                            } catch (NumberFormatException ex) {
+                                JOptionPane.showMessageDialog(item, "Vui lòng nhập số nguyên hợp lệ!", "Lỗi", JOptionPane.ERROR_MESSAGE);
                             }
-                            table.setData(dataServiceInvoice.getServiceRoomByRoom(idRoom));
-
-                            setPriceService();
-                        } else if (result == JOptionPane.NO_OPTION) {
-
                         }
                     }
                 }
@@ -299,12 +306,23 @@ public class DetailRoomController {
         data.updateQuantity(text, quantity);
     }
 
-    public boolean checkQuantityInService(Service service) {
-        if (data.getQuantityInService(service.getServiceID()) <= 0) {
-            JOptionPane.showMessageDialog(detailRoom, "Món ăn đã hết vui vòng liên hệ bộ phận nhà bếp để cập nhật", "Cảnh báo", JOptionPane.WARNING_MESSAGE);
+    public boolean checkQuantityInService(Service service, int quantity) {
+        int currentStock = data.getQuantityInService(service.getServiceID());
+        if (currentStock < quantity) {
+            JOptionPane.showMessageDialog(detailRoom, "Số lượng trong kho không đủ (Còn: " + currentStock + ")", "Cảnh báo", JOptionPane.WARNING_MESSAGE);
             return false;
         }
         return true;
+    }
+
+    /**
+     * Tính tiền trả lại cho khách.
+     * @param amountGiven Số tiền khách đưa
+     * @return Số tiền thừa trả lại (nếu âm nghĩa là khách đưa thiếu)
+     */
+    public double calculateChange(double amountGiven) {
+        double totalAmountDue = totalRoomPrice + totalServicePrice;
+        return amountGiven - totalAmountDue;
     }
 
 }

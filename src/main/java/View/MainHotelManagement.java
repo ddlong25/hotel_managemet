@@ -5,11 +5,8 @@ package View;
  */
 //import Controller.RoomController;
 import Controller.AccountController;
-import Controller.DetailRoomController;
 import Controller.MainController;
-import Controller.RoomCrudController;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.Toolkit;
 import javax.swing.JFrame;
 
@@ -26,6 +23,7 @@ public class MainHotelManagement {
         AccountController controller = new AccountController(view);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         jFrame.setSize(1030,450);
+        jFrame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         jFrame.getContentPane().add(view);
         jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         jFrame.setVisible(true);

@@ -1,11 +1,7 @@
 package View;
 
 import Model.Room;
-import com.sun.jdi.connect.LaunchingConnector;
-import java.awt.Component;
 import java.awt.event.ActionListener;
-import java.util.List;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /*
@@ -61,8 +57,6 @@ public class DashBoard extends javax.swing.JPanel {
         jButton5 = new javax.swing.JButton();
         jPanel9 = new javax.swing.JPanel();
         jButton4 = new javax.swing.JButton();
-        jPanel10 = new javax.swing.JPanel();
-        jButton6 = new javax.swing.JButton();
         jButton7 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -84,6 +78,7 @@ public class DashBoard extends javax.swing.JPanel {
         jScrollPane3 = new javax.swing.JScrollPane();
         colorPanelItem3 = new View.ColorPanelItem();
         jButtonLogOut = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(255, 204, 153));
 
@@ -93,7 +88,6 @@ public class DashBoard extends javax.swing.JPanel {
         jPanelWest.setForeground(new java.awt.Color(255, 255, 255));
 
         jButton2.setBackground(new java.awt.Color(102, 255, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\hotel.png")); // NOI18N
         jButton2.setText("Danh sách phòng");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -112,7 +106,6 @@ public class DashBoard extends javax.swing.JPanel {
         );
 
         jButton1.setBackground(new java.awt.Color(102, 255, 255));
-        jButton1.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\OneDrive\\Documents\\NetBeansProjects\\testlayout\\src\\main\\java\\Iamge\\nest_multi_room_FILL0_wght400_GRAD0_opsz24.png")); // NOI18N
         jButton1.setText("Quản lý phòng");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -131,7 +124,6 @@ public class DashBoard extends javax.swing.JPanel {
         );
 
         jButton3.setBackground(new java.awt.Color(102, 255, 255));
-        jButton3.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\person_FILL0_wght400_GRAD0_opsz24 (2).png")); // NOI18N
         jButton3.setText("Quản lý nhân viên");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -150,8 +142,12 @@ public class DashBoard extends javax.swing.JPanel {
         );
 
         jButton5.setBackground(new java.awt.Color(102, 255, 255));
-        jButton5.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\device_hub_FILL0_wght400_GRAD0_opsz24.png")); // NOI18N
         jButton5.setText("Quản lý thiết bị");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -167,7 +163,6 @@ public class DashBoard extends javax.swing.JPanel {
         );
 
         jButton4.setBackground(new java.awt.Color(102, 255, 255));
-        jButton4.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\support_agent_FILL0_wght400_GRAD0_opsz24.png")); // NOI18N
         jButton4.setText("Quản lý khách hàng");
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
@@ -185,34 +180,12 @@ public class DashBoard extends javax.swing.JPanel {
                 .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jButton6.setBackground(new java.awt.Color(102, 255, 255));
-        jButton6.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\monetization_on_FILL0_wght400_GRAD0_opsz24.png")); // NOI18N
-        jButton6.setText("Quản lý doanh thu");
-
-        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
-        jPanel10.setLayout(jPanel10Layout);
-        jPanel10Layout.setHorizontalGroup(
-            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-        jPanel10Layout.setVerticalGroup(
-            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
         jButton7.setBackground(new java.awt.Color(102, 255, 255));
-        jButton7.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\room_service_FILL0_wght400_GRAD0_opsz24.png")); // NOI18N
         jButton7.setText("Quản lý dịch vụ");
 
         jPanel2.setLayout(new java.awt.BorderLayout());
 
         jPanel4.setBackground(new java.awt.Color(255, 204, 153));
-
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\logohotel.png")); // NOI18N
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -252,7 +225,6 @@ public class DashBoard extends javax.swing.JPanel {
                     .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
         jPanelWestLayout.setVerticalGroup(
@@ -271,10 +243,9 @@ public class DashBoard extends javax.swing.JPanel {
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
                 .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
-                .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
-                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -424,24 +395,30 @@ public class DashBoard extends javax.swing.JPanel {
         );
 
         jButtonLogOut.setBackground(new java.awt.Color(102, 255, 255));
-        jButtonLogOut.setIcon(new javax.swing.ImageIcon("C:\\Users\\quoct\\Downloads\\logout_FILL0_wght400_GRAD0_opsz24 (1).png")); // NOI18N
         jButtonLogOut.setText("Đăng xuất");
+
+        jButton8.setBackground(new java.awt.Color(102, 255, 255));
+        jButton8.setText("Quản lý loại phòng");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createSequentialGroup()
+                            .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jButtonLogOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(jButtonLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel1Center, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(12, Short.MAX_VALUE))
+                        .addComponent(jPanel1Center, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(jPanelNorth, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
@@ -457,12 +434,17 @@ public class DashBoard extends javax.swing.JPanel {
                         .addComponent(jPanel1Center, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
-                        .addComponent(jButtonLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jButtonLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton5ActionPerformed
 
     public void setLayoutScrollView(ItemPanel item) {
         colorPanelItem1.add(item);
@@ -476,9 +458,6 @@ public class DashBoard extends javax.swing.JPanel {
 
     }
 
-    public void addClickRevenueChart(ActionListener listener){
-        jButton6.addActionListener(listener);
-    }
        public void addClickManagementEmployee(ActionListener listener){
         jButton3.addActionListener(listener);
     }
@@ -488,12 +467,19 @@ public class DashBoard extends javax.swing.JPanel {
             public void addClickCustomerManagement(ActionListener listener){
         jButton4.addActionListener(listener);
     }
+                 public void addClickTypeManagement(ActionListener listener){
+        jButton8.addActionListener(listener);
+    }
+                 public void addClickServiceManagement(ActionListener listener){
+        jButton7.addActionListener(listener);
+    }
+              
            public void addClickLogout(ActionListener listener){
         jButtonLogOut.addActionListener(listener);
     }
     public void setTextEmployee(String name){
         if(name.equals("Admin")){
-            jLabelEmployee.setText("Xin chào quản lý Bảo Quốc");
+            jLabelEmployee.setText("Xin chào quản lý");
         }
         else{
              jLabelEmployee.setText("Nhân viên ca trực: " + name);
@@ -512,12 +498,10 @@ public class DashBoard extends javax.swing.JPanel {
     public void enableAdmin(){
         jButton1.setEnabled(false);
         jButton3.setEnabled(false);
-        jButton6.setEnabled(false);
     }
     public void setenableAdmin(){
         jButton1.setEnabled(true);
         jButton3.setEnabled(true);
-        jButton6.setEnabled(true);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -528,8 +512,8 @@ public class DashBoard extends javax.swing.JPanel {
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
     private javax.swing.JButton jButtonLogOut;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -539,7 +523,6 @@ public class DashBoard extends javax.swing.JPanel {
     private javax.swing.JLabel jLabelUnRoom;
     private javax.swing.JLabel jLabelValid;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel1Center;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

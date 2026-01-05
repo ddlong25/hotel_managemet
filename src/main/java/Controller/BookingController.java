@@ -9,22 +9,17 @@ import Model.BookingDao;
 import Model.Customer;
 import Model.CustomerDao;
 import Model.RoomDao;
-import View.RoomManagement;
+import Model.Room;
 import View.RoomBooking;
-import java.awt.Window;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.Duration;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.util.Date;
-import java.util.concurrent.TimeUnit;
-import javax.swing.Action;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 
 /**
  *
@@ -36,6 +31,11 @@ public class BookingController {
     private CustomerDao customerSql;
     private BookingDao bookingSql;
     private RoomDao roomSql;
+    private Room newRoomToCreate;
+
+    public void setNewRoomToCreate(Room room) {
+        this.newRoomToCreate = room;
+    }
 
     public BookingController(RoomBookingListener eventClick) {
         this.eventClick = eventClick;
@@ -57,6 +57,14 @@ public class BookingController {
                 setRoomBooked();
             }
         });
+        view.setOnlyNumberPhone(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) {
+                char c = e.getKeyChar();
+                if (!(Character.isDigit(c) || (c == KeyEvent.VK_BACK_SPACE) || (c == KeyEvent.VK_DELETE))) {
+                    e.consume();
+                }
+            }
+        });
 
     }
 
@@ -70,16 +78,32 @@ public class BookingController {
         Customer inforCustomer = view.getAllText();
         customerSql.insertCustomer(inforCustomer);
         Booking booking = view.getAllTextBooking();
+        
+        int maxPeople;
+        if (newRoomToCreate != null) {
+            maxPeople = newRoomToCreate.getQuantity();
+        } else {
+            maxPeople = roomSql.getQuantityRoom(booking.getRoomId());
+        }
+        
         long diffDay = minusDay(booking.getCheckInDate(), booking.getCheckOutDate());
         if (hasEmptyFields(booking, inforCustomer)) {
             JOptionPane.showMessageDialog(view, "Vui lòng không để trống thông tin quan trọng", "Thông báo đặt phòng", JOptionPane.INFORMATION_MESSAGE);
         } else if (diffDay < 0 || booking.getPrice() - booking.getInvest() < 0) {
             JOptionPane.showMessageDialog(view, "Vui lòng đặt phòng hợp lệ", "Thông báo đặt phòng", JOptionPane.INFORMATION_MESSAGE);
+        } else if (inforCustomer.getPhoneNumber().length() != 10) {
+            JOptionPane.showMessageDialog(view, "Số điện thoại phải có 10 số", "Thông báo đặt phòng", JOptionPane.INFORMATION_MESSAGE);
         }
-        else if(Integer.valueOf(booking.getNumberOfPeople()) > roomSql.getQuantityRoom(booking.getRoomId())){
+        else if(Integer.valueOf(booking.getNumberOfPeople()) > maxPeople){
             JOptionPane.showMessageDialog(view, "Số người ở không vượt quá ngưỡng cho phép", "Thông báo đặt phòng", JOptionPane.INFORMATION_MESSAGE);
         }
         else {
+            if (newRoomToCreate != null) {
+                if (!roomSql.addRoom(newRoomToCreate)) {
+                     JOptionPane.showMessageDialog(view, "Lỗi khi tạo phòng mới!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+                     return;
+                }
+            }
             if(booking.getRoomRental().equals("Theo giờ")){
                 booking.setCheckOutDate(booking.getCheckInDate());
             }

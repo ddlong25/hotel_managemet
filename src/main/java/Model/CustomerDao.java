@@ -5,7 +5,6 @@
 package Model;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -91,15 +90,16 @@ public class CustomerDao {
         }
     }
 
-    public void deleteCustomer(int customerId) {
+    public boolean deleteCustomer(int customerId) {
         try (Connection connection = javaConnection.getConnection()) {
             String sql = "DELETE FROM customer WHERE customerId=?";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 preparedStatement.setInt(1, customerId);
-                preparedStatement.executeUpdate();
+                return preparedStatement.executeUpdate() > 0;
             }
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
     }
 

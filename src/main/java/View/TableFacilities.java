@@ -4,7 +4,6 @@
  */
 package View;
 
-import Model.Customer;
 import Model.Facilities;
 import java.util.ArrayList;
 import java.util.List;

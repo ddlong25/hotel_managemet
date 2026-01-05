@@ -1,6 +1,5 @@
 package Model;
 
-import com.mysql.cj.xdevapi.Result;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -38,12 +37,13 @@ public class EmployeeDAO {
                 String numberPhone = res.getString("numberPhone");
                 String position = res.getString("position");
                 double salary = 0;
-                if (getTimeKeeping(employeeId) > 0 && position.equals("Lễ Tân")) {
-                    salary = res.getDouble("salary") * getTimeKeeping(employeeId);
-                }
-                if (!position.equals("Lễ Tân")) {
+                if (getTimeKeeping(employeeId) == 0) {
                     salary = res.getDouble("salary");
                 }
+                else{
+                    salary = res.getDouble("salary") * getTimeKeeping(employeeId);
+                }
+         
                 list.add(new Employee(employeeId, name, age, gender, numberPhone, position, salary));
             }
         } catch (SQLException ex) {

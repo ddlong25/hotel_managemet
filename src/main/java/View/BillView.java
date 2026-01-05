@@ -1,20 +1,13 @@
 package View;
 
 import Model.ServiceInVoiceDAO;
-import Model.ServiceInvoice;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridLayout;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -29,7 +22,6 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
-import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 public class BillView extends JPanel {
@@ -39,7 +31,6 @@ public class BillView extends JPanel {
     private JLabel labelTitle;
     private JPanel panelCenter;
     private JLabel logoHotel;
-    private JLabel logoPrint;
     private JPanel panelWest;
     private JPanel panelEast;
     private TableModelInvoiceService tableService;
@@ -71,18 +62,21 @@ public class BillView extends JPanel {
         panelNorth = new JPanel();
         panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.X_AXIS)); // Sử dụng BoxLayout theo chiều ngang
 
-        logoHotel = new JLabel(new ImageIcon("C:\\Users\\quoct\\Downloads\\logohotel.png"));
+        // Sử dụng đường dẫn tương đối hoặc kiểm tra file tồn tại để tránh lỗi trên máy khác
+        java.net.URL imgURL = getClass().getResource("/images/logohotel.png");
+        if (imgURL != null) {
+            logoHotel = new JLabel(new ImageIcon(imgURL));
+        } else {
+            logoHotel = new JLabel("HOTEL LOGO"); // Fallback text nếu không thấy ảnh
+        }
         labelTitle = new JLabel("Hóa đơn trả phòng khách sạn");
         labelTitle.setFont(new Font("Arial", Font.BOLD, 20)); // Đổi font chữ thành Arial
         labelTitle.setForeground(Color.red);
-        logoPrint = new JLabel(new ImageIcon("C:\\Users\\quoct\\Downloads\\print.png"));
         logoHotel.setBorder(new EmptyBorder(0, 10, 0, 0));
-        logoPrint.setBorder(new EmptyBorder(0, 0, 0, 10));
         panelNorth.add(logoHotel);
         panelNorth.add(Box.createHorizontalGlue());
         panelNorth.add(labelTitle);
         panelNorth.add(Box.createHorizontalGlue());
-        panelNorth.add(logoPrint);
 
         panelWest = new JPanel();
         panelWest.setLayout(new BoxLayout(panelWest, BoxLayout.Y_AXIS));
@@ -255,10 +249,6 @@ public class BillView extends JPanel {
 
     public String getTotalPrice() {
         return totalPrice.getText();
-    }
-
-    public void clickPrintToExcel(MouseAdapter adapter) {
-        logoPrint.addMouseListener(adapter);
     }
 
 }

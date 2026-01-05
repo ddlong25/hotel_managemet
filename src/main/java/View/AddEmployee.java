@@ -6,6 +6,8 @@ package View;
 
 import Model.Employee;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+
 /**
  *
  * @author quoct
@@ -18,21 +20,52 @@ public class AddEmployee extends javax.swing.JPanel {
     public AddEmployee() {
         initComponents();
     }
-    public Employee getTextAll(){
+
+    public Employee getTextAll() {
         Employee employee;
         String name = jTextFieldName.getText();
         String id = jTextFieldID.getText();
         String pos = jTextFieldPosition.getText();
-        String salary = jTextFieldSalary.getText();
+
         String phone = JTextFieldNumberPhone.getText();
-        String gender = (String)jComboBox1.getSelectedItem();
-        String age = jTextFieldAge.getText();
-        employee = new Employee(id, name, Integer.valueOf(age), gender, phone, pos,Double.valueOf(salary));
+        String gender = (String) jComboBox1.getSelectedItem();
+        int age = -1;
+        if (jTextFieldAge.getText().isEmpty()) {
+            age = -1;
+        } else {
+            age = Integer.valueOf(jTextFieldAge.getText());
+        }
+        double salary = -1;
+        if (jTextFieldSalary.getText().isEmpty()) {
+            salary = -1;
+        } else {
+            salary = Double.valueOf(jTextFieldSalary.getText());
+        }
+        employee = new Employee(id, name, age, gender, phone, pos, salary);
         return employee;
     }
-    public void addEmployee(ActionListener listener){
+    
+    public String getUsername(){
+        return jTextFieldUsername.getText();
+    }
+    
+    public String getPassword(){
+        return jTextFieldPassword.getText();
+    }
+
+    public void addEmployee(ActionListener listener) {
         jButton1.addActionListener(listener);
     }
+       public void setOnlyNumberSalary(KeyAdapter keyAdapter){
+        jTextFieldSalary.addKeyListener(keyAdapter);
+    }
+        public void setOnlyNumberPhone(KeyAdapter keyAdapter){
+        JTextFieldNumberPhone.addKeyListener(keyAdapter);
+    }
+    public void setOnlyNumberAge(KeyAdapter keyAdapter){
+        jTextFieldAge.addKeyListener(keyAdapter);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -57,6 +90,10 @@ public class AddEmployee extends javax.swing.JPanel {
         jTextFieldSalary = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
+        jLabel9 = new javax.swing.JLabel();
+        jTextFieldUsername = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        jTextFieldPassword = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
 
         jLabel1.setText("Thêm nhân viên");
@@ -76,6 +113,10 @@ public class AddEmployee extends javax.swing.JPanel {
         jLabel8.setText("Giới tính");
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nam", "Nữ", "Khác" }));
+
+        jLabel9.setText("Tên đăng nhập");
+
+        jLabel10.setText("Mật khẩu");
 
         jButton1.setText("Thêm nhân viên");
 
@@ -102,7 +143,9 @@ public class AddEmployee extends javax.swing.JPanel {
                                     .addComponent(jLabel5)
                                     .addComponent(jLabel6)
                                     .addComponent(jLabel7)
-                                    .addComponent(jLabel8))
+                                    .addComponent(jLabel8)
+                                    .addComponent(jLabel9)
+                                    .addComponent(jLabel10))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jTextFieldName)
@@ -110,7 +153,9 @@ public class AddEmployee extends javax.swing.JPanel {
                                     .addComponent(JTextFieldNumberPhone)
                                     .addComponent(jTextFieldPosition)
                                     .addComponent(jTextFieldSalary)
-                                    .addComponent(jComboBox1, 0, 137, Short.MAX_VALUE))))))
+                                    .addComponent(jComboBox1, 0, 137, Short.MAX_VALUE)
+                                    .addComponent(jTextFieldUsername)
+                                    .addComponent(jTextFieldPassword))))))
                 .addGap(33, 33, 33))
             .addGroup(layout.createSequentialGroup()
                 .addGap(91, 91, 91)
@@ -150,6 +195,14 @@ public class AddEmployee extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jTextFieldSalary, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(35, 35, 35)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9)
+                    .addComponent(jTextFieldUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(35, 35, 35)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(jTextFieldPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addComponent(jButton1)
                 .addGap(15, 15, 15))
@@ -169,10 +222,14 @@ public class AddEmployee extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JTextField jTextFieldAge;
     private javax.swing.JTextField jTextFieldID;
     private javax.swing.JTextField jTextFieldName;
+    private javax.swing.JTextField jTextFieldPassword;
     private javax.swing.JTextField jTextFieldPosition;
     private javax.swing.JTextField jTextFieldSalary;
+    private javax.swing.JTextField jTextFieldUsername;
     // End of variables declaration//GEN-END:variables
 }

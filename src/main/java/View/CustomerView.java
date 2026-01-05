@@ -4,6 +4,9 @@
  */
 package View;
 
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.event.DocumentListener;
 
 /**
@@ -17,15 +20,33 @@ public class CustomerView extends javax.swing.JPanel {
      */
     public CustomerView() {
         initComponents();
+        
     }
     public void getClickInTextFieldChange(DocumentListener listener) {
         jTextField1.getDocument().addDocumentListener(listener);
+    }
+      public void clickInTable(MouseAdapter adapter) {
+        jTable1.addMouseListener(adapter);
+
+    }
+       public void updateItemListener(ActionListener listener) {
+        jMenuItem1.addActionListener(listener);
+    }
+       public void deleteItemListener(ActionListener listener) {
+        jMenuItemDelete.addActionListener(listener);
     }
     public void setTable(TableModelCustomer table){
         jTable1.setModel(table);
     }
     public String getTextSearch(){
         return jTextField1.getText();
+    }
+      public void showPopup(MouseEvent e) {
+            jPopupMenu1.show(e.getComponent(), e.getX(), e.getY());
+
+    }
+       public int getRowSelected(){
+        return jTable1.getSelectedRow();
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,11 +57,20 @@ public class CustomerView extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPopupMenu1 = new javax.swing.JPopupMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItemDelete = new javax.swing.JMenuItem();
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jTextField1 = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+
+        jMenuItem1.setText("Sửa Thông Tin Khách Hàng");
+        jPopupMenu1.add(jMenuItem1);
+
+        jMenuItemDelete.setText("Xóa Khách Hàng");
+        jPopupMenu1.add(jMenuItemDelete);
 
         jLabel1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(204, 0, 51));
@@ -108,7 +138,10 @@ public class CustomerView extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItemDelete;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;

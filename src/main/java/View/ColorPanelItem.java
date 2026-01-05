@@ -2,7 +2,6 @@ package View;
 
 
 import View.WrapLayout;
-import View.WrapLayout;
 import java.awt.Color;
 import javax.swing.JPanel;
 /**

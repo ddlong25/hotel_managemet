@@ -8,9 +8,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import javax.swing.Action;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -103,10 +101,14 @@ public class RevenueInformation {
     }
 
     private void displayRoomRevenueMonthChart(JFrame frame) {
+        CategoryDataset dataset = createRoomRevenueMonthDataset();
+        if (dataset == null) {
+            return;
+        }
         JFreeChart barChart = ChartFactory.createBarChart(
                 "Biểu đồ doanh thu theo tháng",
                 "Tháng", "Doanh thu",
-                createRoomRevenueMonthDataset(), org.jfree.chart.plot.PlotOrientation.VERTICAL, false, false, false);
+                dataset, org.jfree.chart.plot.PlotOrientation.VERTICAL, false, false, false);
         displayChart(frame, barChart);
     }
 
@@ -154,62 +156,48 @@ public class RevenueInformation {
 
     private CategoryDataset createRoomRevenueMonthDataset() {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-        String monthValue = JOptionPane.showInputDialog("Nhập năm bạn muốn thống kê");
-
-        if (monthValue == null) {
-            System.out.println("Nhap vao di da");
-        } else {
-            int year = Integer.parseInt(monthValue);
-            HashMap<String, Integer> mapMonth = new HashMap<>();
-            mapMonth.put("January", 1);
-            mapMonth.put("February", 2);
-            mapMonth.put("March", 3);
-            mapMonth.put("April", 4);
-            mapMonth.put("May", 5);
-            mapMonth.put("June", 6);
-            mapMonth.put("July", 7);
-            mapMonth.put("August", 8);
-            mapMonth.put("September", 9);
-            mapMonth.put("October", 10);
-            mapMonth.put("November", 11);
-            mapMonth.put("December", 12);
-            double revenueJanuary = bookingData.revenueHotelInMonth(mapMonth.get("January"), year);
-            double revenueFebruary = bookingData.revenueHotelInMonth(mapMonth.get("February"), year);
-            double revenueMarch = bookingData.revenueHotelInMonth(mapMonth.get("March"), year);
-            double revenueApril = bookingData.revenueHotelInMonth(mapMonth.get("April"), year);
-            double revenueMay = bookingData.revenueHotelInMonth(mapMonth.get("May"), year);
-            double revenueJune = bookingData.revenueHotelInMonth(mapMonth.get("June"), year);
-            double revenueJuly = bookingData.revenueHotelInMonth(mapMonth.get("July"), year);
-            double revenueAugust = bookingData.revenueHotelInMonth(mapMonth.get("August"), year);
-            double revenueSeptember = bookingData.revenueHotelInMonth(mapMonth.get("September"), year);
-            double revenueOctober = bookingData.revenueHotelInMonth(mapMonth.get("October"), year);
-            double revenueNovember = bookingData.revenueHotelInMonth(mapMonth.get("November"), year);
-            double revenueDecember = bookingData.revenueHotelInMonth(mapMonth.get("December"), year);
-            dataset.addValue(revenueJanuary, "Doanh thu", "1");
-
-            dataset.addValue(revenueFebruary, "Doanh thu", "2");
-
-            dataset.addValue(revenueMarch, "Doanh thu", "3");
-
-            dataset.addValue(revenueApril, "Doanh thu", "4");
-
-            dataset.addValue(revenueMay, "Doanh thu", "5");
-
-            dataset.addValue(revenueJune, "Doanh thu", "6");
-
-            dataset.addValue(revenueJuly, "Doanh thu", "7");
-
-            dataset.addValue(revenueAugust, "Doanh thu", "8");
-
-            dataset.addValue(revenueSeptember, "Doanh thu", "9");
-
-            dataset.addValue(revenueOctober, "Doanh thu", "10");
-
-            dataset.addValue(revenueNovember, "Doanh thu", "11");
-
-            dataset.addValue(revenueDecember, "Doanh thu", "12");
+        String monthValue;
+        int year;
+        while (true) {
+            monthValue = JOptionPane.showInputDialog("Nhập năm bạn muốn thống kê");
+            if (monthValue == null) {
+                return null;
+            }
+            if (monthValue.trim().isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Vui lòng nhập năm để thực hiện thống kê.");
+                continue;
+            }
+            if (monthValue.length() != 4) {
+                JOptionPane.showMessageDialog(null, "Vui lòng nhập năm có 4 chữ số.");
+                continue;
+            }
+            boolean isNumeric = true;
+            for (int i = 0; i < monthValue.length(); i++) {
+                if (!Character.isDigit(monthValue.charAt(i))) {
+                    isNumeric = false;
+                    break;
+                }
+            }
+            if (!isNumeric) {
+                JOptionPane.showMessageDialog(null, "Năm không hợp lệ. Vui lòng nhập số.");
+                continue;
+            }
+            try {
+                year = Integer.parseInt(monthValue);
+                int currentYear = java.time.LocalDate.now().getYear();
+                if (year > currentYear) {
+                    JOptionPane.showMessageDialog(null, "Năm không được lớn hơn năm hiện tại (" + currentYear + ").");
+                    continue;
+                }
+                for (int i = 1; i <= 12; i++) {
+                    double revenue = bookingData.revenueHotelInMonth(i, year);
+                    dataset.addValue(revenue, "Doanh thu", String.valueOf(i));
+                }
+                break;
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Năm không hợp lệ.");
+            }
         }
-
         return dataset;
     }
 

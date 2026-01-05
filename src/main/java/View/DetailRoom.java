@@ -4,7 +4,6 @@
  */
 package View;
 
-import Controller.EventClick;
 import Model.ServiceInvoice;
 import java.awt.Font;
 import java.awt.event.ActionListener;
@@ -12,14 +11,9 @@ import java.awt.event.ItemListener;
 import java.awt.event.MouseEvent;
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionListener;
 
@@ -66,18 +60,18 @@ public class DetailRoom extends javax.swing.JPanel {
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        jTableDetailInvoice = new javax.swing.JTable();
         jLabel7 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        jTableDetailInvoiceService = new javax.swing.JTable();
         jPanel7 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        jComboBoxService = new javax.swing.JComboBox<>();
         jLabel9 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        jTextFieldSearch = new javax.swing.JTextField();
         jScrollPane3 = new javax.swing.JScrollPane();
-        colorPanelItem1 = new View.ColorPanelItem();
+        colorPanelListService = new View.ColorPanelItem();
         jLabel10 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -131,7 +125,7 @@ public class DetailRoom extends javax.swing.JPanel {
 
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Chi tiết hóa đơn đặt phòng", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 51, 51))); // NOI18N
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        jTableDetailInvoice.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -142,7 +136,7 @@ public class DetailRoom extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane4.setViewportView(jTable1);
+        jScrollPane4.setViewportView(jTableDetailInvoice);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -171,7 +165,7 @@ public class DetailRoom extends javax.swing.JPanel {
 
         jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Chi tiết hóa đơn dịch vụ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(255, 51, 51))); // NOI18N
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        jTableDetailInvoiceService.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -182,12 +176,12 @@ public class DetailRoom extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jTable2.addMouseListener(new java.awt.event.MouseAdapter() {
+        jTableDetailInvoiceService.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jTable2MouseClicked(evt);
+                jTableDetailInvoiceServiceMouseClicked(evt);
             }
         });
-        jScrollPane2.setViewportView(jTable2);
+        jScrollPane2.setViewportView(jTableDetailInvoiceService);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -211,15 +205,15 @@ public class DetailRoom extends javax.swing.JPanel {
         jLabel8.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel8.setText("Các loại dịch vụ");
 
-        jComboBox1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jComboBox1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jComboBoxService.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jComboBoxService.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBoxService.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         jLabel9.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel9.setText("Tìm kiếm");
 
-        colorPanelItem1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jScrollPane3.setViewportView(colorPanelItem1);
+        colorPanelListService.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jScrollPane3.setViewportView(colorPanelListService);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -234,8 +228,8 @@ public class DetailRoom extends javax.swing.JPanel {
                             .addComponent(jLabel9))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField1)
-                            .addComponent(jComboBox1, 0, 408, Short.MAX_VALUE)))
+                            .addComponent(jTextFieldSearch)
+                            .addComponent(jComboBoxService, 0, 408, Short.MAX_VALUE)))
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jScrollPane3)))
@@ -246,11 +240,11 @@ public class DetailRoom extends javax.swing.JPanel {
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jComboBoxService, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextFieldSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -326,28 +320,28 @@ public class DetailRoom extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTable2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable2MouseClicked
+    private void jTableDetailInvoiceServiceMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableDetailInvoiceServiceMouseClicked
         if (evt.getButton() == MouseEvent.BUTTON3) {
-            jPopupMenu1.show(jTable2, evt.getX(), evt.getY());
+            jPopupMenu1.show(jTableDetailInvoiceService, evt.getX(), evt.getY());
         }
-    }//GEN-LAST:event_jTable2MouseClicked
+    }//GEN-LAST:event_jTableDetailInvoiceServiceMouseClicked
     public void setLayoutScrollView(ServiceItem item) {
-        colorPanelItem1.add(item);
-        jScrollPane3.setViewportView(colorPanelItem1);
+        colorPanelListService.add(item);
+        jScrollPane3.setViewportView(colorPanelListService);
 
     }
 
     public void setComboBoxTypeService(DefaultComboBoxModel combox) {
-        jComboBox1.setModel(combox);
+        jComboBoxService.setModel(combox);
 
     }
 
     public void jTextFieldSearchTextChange(DocumentListener listener) {
-        jTextField1.getDocument().addDocumentListener(listener);
+        jTextFieldSearch.getDocument().addDocumentListener(listener);
     }
 
     public String getTextSearch() {
-        return jTextField1.getText();
+        return jTextFieldSearch.getText();
     }
 
     public void setAllTextInCustomer(String name, LocalDateTime dateOut, LocalDateTime dateIn, String price) {
@@ -368,11 +362,11 @@ public class DetailRoom extends javax.swing.JPanel {
     }
 
     public void setTable(TableModelInvoiceService model) {
-        jTable2.setModel(model);
+        jTableDetailInvoiceService.setModel(model);
     }
 
     public void setInformationBooking(TableRoomBooking model) {
-        jTable1.setModel(model);
+        jTableDetailInvoice.setModel(model);
     }
 
     public void setRoom(String str) {
@@ -389,7 +383,7 @@ public class DetailRoom extends javax.swing.JPanel {
     }
 
     public void addTableClickListener(ListSelectionListener listener) {
-        jTable2.getSelectionModel().addListSelectionListener(listener);
+        jTableDetailInvoiceService.getSelectionModel().addListSelectionListener(listener);
 
     }
 
@@ -398,38 +392,38 @@ public class DetailRoom extends javax.swing.JPanel {
     }
 
     public ServiceInvoice fillTextClickTable() {
-        int row = jTable2.getSelectedRow();
+        int row = jTableDetailInvoiceService.getSelectedRow();
         ServiceInvoice serviceInvoice = null;
         if (row > -1) {
-            int id = (int) jTable2.getValueAt(row, 0);
-            String serviceId = (String) jTable2.getValueAt(row, 1);
-            int roomID = (int) jTable2.getValueAt(row, 2);
-            int quantity = (int) jTable2.getValueAt(row, 3);
-            double price = (double) jTable2.getValueAt(row, 4);
+            int id = (int) jTableDetailInvoiceService.getValueAt(row, 0);
+            String serviceId = (String) jTableDetailInvoiceService.getValueAt(row, 1);
+            int roomID = (int) jTableDetailInvoiceService.getValueAt(row, 2);
+            int quantity = (int) jTableDetailInvoiceService.getValueAt(row, 3);
+            double price = (double) jTableDetailInvoiceService.getValueAt(row, 4);
             serviceInvoice = new ServiceInvoice(id, serviceId, roomID, quantity, price);
         }
         return serviceInvoice;
     }
 
     public void clearScrollView() {
-        colorPanelItem1.removeAll();
+        colorPanelListService.removeAll();
         revalidate();
         repaint();
     }
 
     public void comboBoxItemSelected(ItemListener listener) {
-        jComboBox1.addItemListener(listener);
+        jComboBoxService.addItemListener(listener);
     }
 
     public String getItemSelected() {
-        return (String) jComboBox1.getSelectedItem();
+        return (String) jComboBoxService.getSelectedItem();
     }
 
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private View.ColorPanelItem colorPanelItem1;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private View.ColorPanelItem colorPanelListService;
+    private javax.swing.JComboBox<String> jComboBoxService;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
@@ -450,8 +444,8 @@ public class DetailRoom extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable jTableDetailInvoice;
+    private javax.swing.JTable jTableDetailInvoiceService;
+    private javax.swing.JTextField jTextFieldSearch;
     // End of variables declaration//GEN-END:variables
 }

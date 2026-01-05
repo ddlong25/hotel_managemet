@@ -5,7 +5,6 @@
  */
 package View;
 
-import Model.Room;
 import Model.Service;
 import java.awt.Color;
 import java.awt.Dimension;

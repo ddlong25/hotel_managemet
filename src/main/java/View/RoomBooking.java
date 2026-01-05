@@ -6,22 +6,14 @@ package View;
 
 import Model.Booking;
 import Model.Customer;
-import com.toedter.calendar.JCalendar;
 import com.toedter.calendar.JDateChooser;
 import java.awt.event.ActionListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.awt.event.KeyAdapter;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -98,8 +90,6 @@ public class RoomBooking extends javax.swing.JPanel {
         jTextName = new javax.swing.JTextField();
         jLabel12 = new javax.swing.JLabel();
         jTextFieldAddress = new javax.swing.JTextField();
-        jLabel13 = new javax.swing.JLabel();
-        jTextFieldSpecial = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
 
@@ -146,8 +136,6 @@ public class RoomBooking extends javax.swing.JPanel {
 
         jLabel12.setText("Địa chỉ");
 
-        jLabel13.setText("Yêu cầu đặc biệt");
-
         jLabel14.setText("Giá phòng");
 
         jTextField1.setEnabled(false);
@@ -177,7 +165,6 @@ public class RoomBooking extends javax.swing.JPanel {
                                         .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                     .addComponent(jLabel11)
                                     .addComponent(jLabel12)
-                                    .addComponent(jLabel13)
                                     .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -196,7 +183,6 @@ public class RoomBooking extends javax.swing.JPanel {
                                     .addComponent(jDateCheckOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jTextName)
                                     .addComponent(jTextFieldAddress)
-                                    .addComponent(jTextFieldSpecial)
                                     .addComponent(jTextField1)
                                     .addComponent(jComboBoxRental, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                     .addGroup(layout.createSequentialGroup()
@@ -258,10 +244,6 @@ public class RoomBooking extends javax.swing.JPanel {
                     .addComponent(jLabel10)
                     .addComponent(jTextFieldQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(31, 31, 31)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel13)
-                    .addComponent(jTextFieldSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextFieldFee, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -332,7 +314,7 @@ public class RoomBooking extends javax.swing.JPanel {
                 .withHour(hourCheckOut)
                 .withMinute(minuteCheckOut)
                 .withSecond(secondCheckOut);
-        String requiredSpecial = jTextFieldSpecial.getText();
+        String requiredSpecial = "";
         String rental = (String) jComboBoxRental.getSelectedItem();
         double price = 0;
         int fee = 0;
@@ -353,6 +335,9 @@ public class RoomBooking extends javax.swing.JPanel {
     public void addClickButton(ActionListener listener) {
         jButtonBooking.addActionListener(listener);
     }
+    public void setOnlyNumberPhone(KeyAdapter keyAdapter){
+        jTextFieldNumberPhone.addKeyListener(keyAdapter);
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JButton jButtonBooking;
@@ -363,7 +348,6 @@ public class RoomBooking extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -384,7 +368,6 @@ public class RoomBooking extends javax.swing.JPanel {
     private javax.swing.JTextField jTextFieldFee;
     private javax.swing.JTextField jTextFieldNumberPhone;
     private javax.swing.JTextField jTextFieldQuantity;
-    private javax.swing.JTextField jTextFieldSpecial;
     private javax.swing.JTextField jTextName;
     // End of variables declaration//GEN-END:variables
 }

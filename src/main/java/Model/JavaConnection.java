@@ -13,7 +13,7 @@ import java.sql.SQLException;
  * @author quoct
  */
 public class JavaConnection {
-    private final String DB_URL = "jdbc:mysql://127.0.0.1:3306/project_hotel_management";
+    private final String DB_URL = "jdbc:mysql://127.0.0.1:3306/project_hotel_management?useUnicode=true&characterEncoding=UTF-8";
     private final String USER_NAME = "root";
     private final String PASS_WORD = "";
 

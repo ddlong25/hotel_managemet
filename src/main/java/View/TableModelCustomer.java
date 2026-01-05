@@ -5,7 +5,6 @@
 package View;
 
 import Model.Customer;
-import Model.Employee;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
@@ -25,7 +24,7 @@ public class TableModelCustomer extends AbstractTableModel{
  * @author quoct
  */
      private List<Customer> list;
-    private String[] columnNames = {"Mã Khách Hàng","Tên", "Tuổi","CCCD","Số Điện Thoại","Địa Chỉ"};
+    private String[] columnNames = {"Mã Khách Hàng","Tên", "Tuổi","CCCD","Giới tính","Số Điện Thoại","Địa Chỉ"};
 
     public TableModelCustomer() {
         list = new ArrayList<>();
@@ -61,9 +60,11 @@ public class TableModelCustomer extends AbstractTableModel{
                 case 3: 
                     return customer.getCCCD();
                 case 4:
-                    return customer.getPhoneNumber();
+                    return customer.getGender();
                 case 5: 
-                    return customer.getAddress(); 
+                    return customer.getPhoneNumber();
+                case 6:
+                    return customer.getAddress();
                 
             }
         }
